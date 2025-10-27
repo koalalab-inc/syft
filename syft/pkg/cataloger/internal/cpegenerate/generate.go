@@ -239,6 +239,8 @@ func candidateVendors(p pkg.Package) []string {
 	case pkg.WordpressPluginEntry:
 		vendors.clear()
 		vendors.union(candidateVendorsForWordpressPlugin(p))
+	case pkg.DpkgDBEntry, pkg.DpkgArchiveEntry:
+		vendors.union(candidateVendorsForDpkg(p))
 	}
 
 	if p.Type == pkg.BinaryPkg && endsWithNumber(p.Name) {

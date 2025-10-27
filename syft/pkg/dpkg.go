@@ -26,6 +26,9 @@ type DpkgDBEntry struct {
 	// Package is the package name as found in the status file
 	Package string `json:"package"`
 
+	// Vendor is provider of Source
+	Vendor string `json:"vendor"`
+
 	// Source is the source package name this binary was built from (one source can produce multiple binary packages)
 	Source string `json:"source" cyclonedx:"source"`
 

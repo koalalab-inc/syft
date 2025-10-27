@@ -117,6 +117,7 @@ type dpkgExtractedMetadata struct {
 	Depends       string `mapstructure:"Depends"`
 	PreDepends    string `mapstructure:"PreDepends"` // note: original doc is Pre-Depends
 	Status        string `mapstructure:"Status"`
+	Vendor        string `mapsstructure:"Vendor"`
 }
 
 // parseDpkgStatusEntry returns an individual Dpkg entry, or returns errEndOfPackages if there are no more packages to parse from the reader.
@@ -163,6 +164,7 @@ func parseDpkgStatusEntry(reader *bufio.Reader) (*pkg.DpkgDBEntry, error) {
 		Maintainer:    raw.Maintainer,
 		InstalledSize: raw.InstalledSize,
 		Description:   raw.Description,
+		Vendor:        raw.Vendor,
 		Provides:      splitPkgList(raw.Provides),
 		Depends:       splitPkgList(raw.Depends),
 		PreDepends:    splitPkgList(raw.PreDepends),
