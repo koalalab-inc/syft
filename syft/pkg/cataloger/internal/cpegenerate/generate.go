@@ -239,7 +239,9 @@ func candidateVendors(p pkg.Package) []string {
 	case pkg.WordpressPluginEntry:
 		vendors.clear()
 		vendors.union(candidateVendorsForWordpressPlugin(p))
-	case pkg.DpkgDBEntry, pkg.DpkgArchiveEntry:
+	case pkg.DpkgDBEntry:
+		vendors.union(candidateVendorsForDpkg(p))
+	case pkg.DpkgArchiveEntry:
 		vendors.union(candidateVendorsForDpkg(p))
 	}
 
